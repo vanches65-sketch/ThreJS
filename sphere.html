@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прозрачная сфера</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0a0f;
+        }
+        svg {
+            width: 100vmin;
+            height: 100vmin;
+            max-width: 600px;
+            max-height: 600px;
+        }
+    </style>
+</head>
+<body>
+    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <!-- Основная прозрачная сфера - градиент -->
+            <radialGradient id="mainSphere" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
+                <stop offset="70%" stop-color="rgba(180,200,220,0.06)"/>
+                <stop offset="100%" stop-color="rgba(100,120,140,0.02)"/>
+            </radialGradient>
+            
+            <!-- Синяя сфера A (правая) -->
+            <radialGradient id="sphereA" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1e40af"/>
+            </radialGradient>
+            
+            <!-- Красная сфера B (левая) -->
+            <radialGradient id="sphereB" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f87171"/>
+                <stop offset="50%" stop-color="#dc2626"/>
+                <stop offset="100%" stop-color="#991b1b"/>
+            </radialGradient>
+            
+            <!-- Зелёная точка -->
+            <radialGradient id="greenDot" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#4ade80"/>
+                <stop offset="100%" stop-color="#16a34a"/>
+            </radialGradient>
+            
+            <!-- Тень под сферой -->
+            <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(0,0,0,0.3)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+        </defs>
+        
+        <!-- Тень -->
+        <ellipse cx="250" cy="460" rx="160" ry="20" fill="url(#shadow)"/>
+        
+        <!-- Основная прозрачная сфера -->
+        <circle cx="250" cy="250" r="200" fill="url(#mainSphere)" stroke="rgba(180,200,220,0.2)" stroke-width="1"/>
+        
+        <!-- Красная сфера B (левая) -->
+        <circle cx="160" cy="250" r="20" fill="url(#sphereB)"/>
+        
+        <!-- Синяя сфера A (правая) -->
+        <circle cx="340" cy="250" r="20" fill="url(#sphereA)"/>
+        
+        <!-- Зелёная точка в центре -->
+        <circle cx="250" cy="250" r="4" fill="url(#greenDot)"/>
+    </svg>
+</body>
+</html>
