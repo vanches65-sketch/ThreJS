@@ -22,7 +22,7 @@ camera.position.set(6, 8, 14);
 orbit.update();
 
 const loader = new RGBELoader();
-loader.load('/venice_sunset_1k.hdr', function(texture) {
+loader.load(import.meta.env.BASE_URL + 'venice_sunset_1k.hdr', function(texture) {
  texture.mapping = THREE.EquirectangularReflectionMapping;
  scene.background = texture;
  scene.environment = texture;
