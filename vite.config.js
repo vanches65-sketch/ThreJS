@@ -6,4 +6,7 @@ export default defineConfig(({ command }) => ({
     port: 3000,
     open: true,
   },
+  build: {
+    outDir: 'docs',
+  },
 }))
